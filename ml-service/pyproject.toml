@@ -1,0 +1,15 @@
+[project]
+name = "ml-service"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "flask>=3.0.0",
+    "flask-cors>=4.0.0",
+    "ai-edge-litert>=1.0.1",
+    "numpy>=1.26.0,<2.0.0",
+    "pillow>=10.3.0",
+    "werkzeug>=3.1.9",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]

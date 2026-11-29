@@ -43,7 +43,7 @@ ml-service/__pycache__/
 ml-service/*.pyc
 ml-service/models/*.h5
 !ml-service/models/.gitkeep
-!ml-service/models/plant_classifier.h5
+!ml-service/models/plant_classifier.tflite
 ml-service/data/
 ml-service/sample_test_images/
 
