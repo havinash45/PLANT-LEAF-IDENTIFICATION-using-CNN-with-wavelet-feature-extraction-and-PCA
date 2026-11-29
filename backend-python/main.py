@@ -17,8 +17,13 @@ from app.routes import auth, admin, prediction, researcher
 async def lifespan(app: FastAPI):
     # Startup
     print("Starting LeafAI Hub Python Backend...")
-    await init_db()
-    
+    try:
+        await init_db()
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        raise
+
     # Ensure upload directory exists
     Path(settings.upload_dir).mkdir(parents=True, exist_ok=True)
     yield

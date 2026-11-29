@@ -1,6 +1,6 @@
 import pytest
 from httpx import AsyncClient, ASGITransport
-from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo import AsyncMongoClient
 from beanie import init_beanie
 
 from main import app
@@ -21,7 +21,7 @@ async def setup_db():
     from app.models.plant import Plant
     from app.models.feedback import Feedback
 
-    client = AsyncIOMotorClient(settings.mongodb_uri)
+    client = AsyncMongoClient(settings.mongodb_uri)
     db = client[TEST_DB_NAME]
     
     await init_beanie(

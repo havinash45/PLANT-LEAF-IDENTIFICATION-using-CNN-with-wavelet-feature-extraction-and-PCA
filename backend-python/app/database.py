@@ -1,15 +1,20 @@
 """
-MongoDB database initialization using Motor and Beanie ODM.
+MongoDB database initialization using PyMongo AsyncMongoClient and Beanie ODM.
 """
 
-from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo import AsyncMongoClient
 from beanie import init_beanie
 from app.config import settings
 
 
 async def init_db():
     """Initialize MongoDB connection and Beanie ODM."""
-    client = AsyncIOMotorClient(settings.mongodb_uri)
+    if not settings.mongodb_uri:
+        raise RuntimeError(
+            "MONGODB_URI is not configured. Set MONGODB_URI in environment variables."
+        )
+
+    client = AsyncMongoClient(settings.mongodb_uri)
     database = client[settings.mongodb_database]
 
     # Import models here to avoid circular imports

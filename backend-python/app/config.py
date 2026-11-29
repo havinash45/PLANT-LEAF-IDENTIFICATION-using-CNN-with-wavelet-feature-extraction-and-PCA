@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     server_port: int = 8081
 
     # MongoDB
-    mongodb_uri: str = ""
+    mongodb_uri: str = os.getenv("MONGODB_URI")
     mongodb_database: str = "leafai_hub"
 
     # JWT
