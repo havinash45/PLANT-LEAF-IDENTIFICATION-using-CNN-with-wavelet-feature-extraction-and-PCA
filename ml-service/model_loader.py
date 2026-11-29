@@ -21,7 +21,7 @@ def load_model():
         model_path = os.path.join(base, 'models', 'nematode_classifier.h5')
 
     if os.path.exists(model_path):
-        model = keras.models.load_model(model_path)
+        model = keras.models.load_model(model_path, compile=False)
         class_names_file = os.path.join(base, 'models', 'class_names.txt')
         if os.path.exists(class_names_file):
             with open(class_names_file, 'r') as f:
