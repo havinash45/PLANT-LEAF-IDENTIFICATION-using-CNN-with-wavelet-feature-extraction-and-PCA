@@ -2,6 +2,8 @@
 ML Service client for sending image inference requests to the ML service.
 """
 
+import os
+from urllib.parse import urljoin
 import httpx
 from fastapi import UploadFile
 from app.config import settings
@@ -10,7 +12,8 @@ async def predict(image_file: UploadFile) -> dict:
     """
     Makes multipart POST request to the ML inference service.
     """
-    url = f"{settings.ml_service_url}/predict"
+    base_url = (os.getenv("ML_SERVICE_URL") or settings.ml_service_url).rstrip("/") + "/"
+    url = urljoin(base_url, "predict")
     
     # Reset cursor to 0 before reading, as it might have been saved already
     await image_file.seek(0)

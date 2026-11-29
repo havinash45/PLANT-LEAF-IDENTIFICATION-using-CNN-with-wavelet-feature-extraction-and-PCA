@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import Navbar from '../components/Navbar'
-import api from '../services/api'
+import api, { resolveAssetUrl } from '../services/api'
 
 const ResearcherDashboard = () => {
   const [unverifiedPredictions, setUnverifiedPredictions] = useState([])
@@ -58,7 +58,7 @@ const ResearcherDashboard = () => {
                   {/* Image and Basic Info */}
                   <div className="flex gap-4 mb-4">
                     <img
-                      src={prediction.imageUrl.startsWith('http') ? prediction.imageUrl : `http://localhost:8081${prediction.imageUrl}`}
+                      src={resolveAssetUrl(prediction.imageUrl)}
                       alt={prediction.plantName}
                       className="w-24 h-24 object-cover rounded-lg"
                     />

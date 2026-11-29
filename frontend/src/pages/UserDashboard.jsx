@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import Navbar from '../components/Navbar'
-import api from '../services/api'
+import api, { resolveAssetUrl } from '../services/api'
 
 const UserDashboard = () => {
   const [selectedImage, setSelectedImage] = useState(null)
@@ -381,7 +381,7 @@ const UserDashboard = () => {
                   {batchPredictions.map((pred, index) => (
                     <div key={pred.predictionId || index} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition">
                       <img
-                        src={`http://localhost:8081${pred.imageUrl}`}
+                        src={resolveAssetUrl(pred.imageUrl)}
                         alt={pred.plantName}
                         className="w-full h-32 object-cover rounded mb-2"
                       />
@@ -434,7 +434,7 @@ const UserDashboard = () => {
                   onClick={() => setSelectedHistoryItem(item)}
                 >
                   <img
-                    src={item.imageUrl.startsWith('http') ? item.imageUrl : `http://localhost:8081${item.imageUrl}`}
+                    src={resolveAssetUrl(item.imageUrl)}
                     alt={item.plantName}
                     className="w-full h-32 object-cover rounded mb-2"
                   />
@@ -472,7 +472,7 @@ const UserDashboard = () => {
 
               <div className="mb-6 bg-gray-50 rounded-lg overflow-hidden border border-gray-100">
                 <img
-                  src={selectedHistoryItem.imageUrl.startsWith('http') ? selectedHistoryItem.imageUrl : `http://localhost:8081${selectedHistoryItem.imageUrl}`}
+                  src={resolveAssetUrl(selectedHistoryItem.imageUrl)}
                   alt={selectedHistoryItem.plantName}
                   className="w-full h-80 object-contain mx-auto"
                 />
